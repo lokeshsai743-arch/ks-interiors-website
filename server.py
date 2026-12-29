@@ -16,7 +16,7 @@ BUSINESS_CONFIG = {
     "businessName": "KS Interiors & Carpenter Work",
     "phoneDisplay": "089195 97299",
     "phoneHref": "+918919597299",
-    "gmail": "ksinteriors@gmail.com",
+    "gmail": "ksinteriors045@gmail.com",
     "mapsUrl": "https://maps.app.goo.gl/qkCp33ZiQGq6FK1n6",
     "reviewUrl": "https://g.page/r/CTR3WvU5brIYEAI/review",
 }
