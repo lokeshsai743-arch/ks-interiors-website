@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+ks_interiors.db
+.DS_Store
