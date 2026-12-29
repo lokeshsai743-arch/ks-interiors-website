@@ -3,6 +3,7 @@ let ksConfig = {
   businessName: "KS Interiors & Carpenter Work",
   phoneDisplay: "089195 97299",
   phoneHref: "+918919597299",
+  whatsappNumber: "918919597299",
   gmail: "ksinteriors045@gmail.com",
   mapsUrl: "https://maps.app.goo.gl/qkCp33ZiQGq6FK1n6",
   reviewUrl: "https://g.page/r/CTR3WvU5brIYEAI/review",
@@ -91,11 +92,25 @@ let projectsList = [
 
 function applyBusinessConfig(config) {
   ksConfig = { ...ksConfig, ...config };
+  const waNum = ksConfig.whatsappNumber || ksConfig.phoneHref.replace(/\D/g, "");
+  const waText = encodeURIComponent(
+    `Hello ${ksConfig.businessName}, I would like to discuss an interior design project.`
+  );
+  const smsBody = encodeURIComponent(
+    `Hello ${ksConfig.businessName}, I would like to inquire about interiors.`
+  );
+
   document.querySelectorAll(".js-phone-link").forEach((el) => {
     el.setAttribute("href", `tel:${ksConfig.phoneHref}`);
   });
   document.querySelectorAll(".js-phone-text").forEach((el) => {
     el.textContent = ksConfig.phoneDisplay;
+  });
+  document.querySelectorAll(".js-whatsapp-link").forEach((el) => {
+    el.setAttribute("href", `https://wa.me/${waNum}?text=${waText}`);
+  });
+  document.querySelectorAll(".js-sms-link").forEach((el) => {
+    el.setAttribute("href", `sms:${ksConfig.phoneHref}?body=${smsBody}`);
   });
   document.querySelectorAll(".js-email-link").forEach((el) => {
     const subject = encodeURIComponent(`Interior Design Inquiry - ${ksConfig.businessName}`);
